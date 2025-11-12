@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Metal Corrosion Analysis - Blue Gray & Bronze Design System */
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Main brand colors */
+    --primary: 208 25% 55%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 33 37% 60%;
+    --secondary-foreground: 0 0% 10%;
+
+    --steel-blue: 208 25% 55%;
+    --steel-blue-light: 208 25% 65%;
+    
+    --bronze: 33 37% 60%;
+    --bronze-light: 33 37% 70%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 208 25% 55%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 20%;
+    --ring: 208 25% 55%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(208 25% 55%), hsl(33 37% 60%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(0 0% 12%) 100%);
+    --gradient-metal: linear-gradient(135deg, hsl(208 25% 35%), hsl(208 25% 55%));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 30px hsl(208 25% 55% / 0.4);
+    --shadow-glow-strong: 0 0 50px hsl(208 25% 55% / 0.6);
+    --shadow-bronze: 0 0 30px hsl(33 37% 60% / 0.5);
+    --shadow-card: 0 10px 40px hsl(0 0% 0% / 0.6);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: hsl(var(--background));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  section {
+    transition: var(--transition-smooth);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-[hsl(var(--steel-blue))] to-[hsl(var(--bronze))] bg-clip-text text-transparent;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--steel-blue-light) / 0.6);
+  }
+  
+  .glow-text-bronze {
+    text-shadow: 0 0 20px hsl(var(--bronze-light) / 0.6);
+  }
+
+  .card-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .card-glow-strong {
+    box-shadow: var(--shadow-glow-strong);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .hover-lift {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+  }
+
+  .smooth-float {
+    animation: float-slow 10s ease-in-out infinite;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
